@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FinSight AI — LSTM Financial Predictor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<canvas id="world-canvas"></canvas>
+<div class="overlay"></div>
+
+<div class="page">
+  <nav>
+    <div class="logo">FIN<span>SIGHT</span> AI</div>
+    <div class="nav-badge">● LSTM ENGINE READY</div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Neural Financial Intelligence</div>
+    <h1>Predict Any Company's<br><span class="accent">Financial Ratios</span></h1>
+    <p>Upload your annual ratio CSV, configure the LSTM model, and get
+       next-period predictions with confidence intervals — instantly.</p>
+    <div class="stats-row">
+      <div class="stat-pill"><span class="dot"></span> Monte Carlo Dropout CI</div>
+      <div class="stat-pill"><span class="dot"></span> Multi-Company Comparison</div>
+      <div class="stat-pill"><span class="dot"></span> 35+ Ratios Supported</div>
+    </div>
+  </section>
+
+  <div class="main-container">
+
+    <!-- UPLOAD CARD -->
+    <div class="glass-card">
+      <div class="card-title">Upload CSV Files</div>
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept=".csv" multiple>
+        <div class="drop-icon">📂</div>
+        <h3>Drop CSV files here or click to browse</h3>
+        <p>Annual format: ratio names as rows, years as columns &nbsp;|&nbsp; Multiple files for comparison</p>
+      </div>
+      <div class="file-chips" id="fileChips"></div>
+    </div>
+
+    <!-- PARAMS CARD -->
+    <div class="glass-card">
+      <div class="card-title">Model Parameters</div>
+      <div class="params-grid">
+        <div class="param-field">
+          <label>Look Back (years)</label>
+          <input type="number" id="lookBack" value="3" min="2" max="5">
+        </div>
+        <div class="param-field">
+          <label>Max Epochs</label>
+          <input type="number" id="epochs" value="300" min="50" max="1000">
+        </div>
+        <div class="param-field">
+          <label>Predict Period</label>
+          <input type="text" id="nextLabel" value="Mar '26" placeholder="e.g. Mar '27">
+        </div>
+        <div class="param-field">
+          <label>Confidence Interval</label>
+          <select id="ciPct">
+            <option value="80">80%</option>
+            <option value="90" selected>90%</option>
+            <option value="95">95%</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="loader-wrap" id="loader">
+        <div class="spinner"></div>
+        <div class="progress-bar-wrap"><div class="progress-bar"></div></div>
+        <div class="loader-text" id="loaderText">INITIALISING MODEL...</div>
+      </div>
+
+      <button class="run-btn" id="runBtn" onclick="runPrediction()">
+         &nbsp; Run LSTM Prediction
+      </button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results">
+      <div id="comparisonSection" style="display:none" class="glass-card">
+        <div class="card-title">Company Comparison</div>
+        <div class="comparison-grid" id="comparisonGrid"></div>
+      </div>
+
+      <div class="glass-card" id="resultsCard">
+        <div class="card-title" id="resultsTitle">Results</div>
+        <div class="company-tab-row" id="companyTabs"></div>
+        <div id="tabContent"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>FINSIGHT AI &nbsp;|&nbsp; LSTM FINANCIAL RATIO PREDICTOR &nbsp;|&nbsp; Developer :- Farhan</footer>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
